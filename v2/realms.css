@@ -1,0 +1,217 @@
+.realm{
+  --brass:#c79350;
+  --amber:#ffce80;
+  --paper:#fff0d5;
+  --ink:#111a20;
+  --space:clamp(14px,2.5vh,30px);
+  position:absolute;inset:0;isolation:isolate;overflow:hidden;
+  font:clamp(14px,1.08vw,17px)/1.4 "Segoe UI",sans-serif;
+  color:var(--paper);background:var(--ink);text-align:center;
+}
+.realm [hidden]{display:none!important}
+.realm .realm-scene,.realm::before{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.realm .realm-scene{object-fit:cover;image-rendering:pixelated;z-index:-2}
+.realm::before{
+  content:"";z-index:-1;
+  background:linear-gradient(#06141bc9,transparent 33%,transparent 64%,#08131bf7),
+    radial-gradient(ellipse at center,#0c1b23ef 4%,#0b1a22b8 40%,#0b172036 75%,#06111a9c);
+}
+.realm[data-realm="mutations"]::before{
+  background:linear-gradient(#10101ced,transparent 40%,transparent 66%,#0b101bf5),
+    radial-gradient(ellipse at center,#19152087,#0b131ef0 43%,#10152148 76%,#10101c8a);
+}
+.realm .realm-scroll{
+  position:absolute;inset:var(--hud-safe,132px) 0 var(--foot-safe,100px);
+  display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;
+  padding:12px clamp(16px,3vw,44px);scroll-padding:14px;
+  scrollbar-width:thin;scrollbar-color:#bd8c52 #10182099;
+}
+.realm .realm-scroll:focus-visible{outline:1px solid #ffc97375;outline-offset:-3px}
+.realm .realm-content{
+  flex:none;width:min(100%,1110px);margin:auto;display:flex;flex-direction:column;
+  align-items:center;text-shadow:0 2px 3px #060e15,0 0 12px #080e19;
+}
+.realm h2,.realm h3,.realm p{margin:0}
+.realm h2,.realm h3{font:normal clamp(22px,1.9vw,30px)/1.12 Georgia,serif;color:var(--paper)}
+.realm h2{
+  display:flex;align-items:center;justify-content:center;gap:.42em;width:100%;
+  font-size:clamp(36px,min(4vw,6.3vh),64px);letter-spacing:-.025em;
+  text-shadow:0 3px 1px #120f16,0 0 32px #ffd88d54;
+}
+.realm h2::before,.realm h2::after{
+  content:"";height:12px;width:min(20%,140px);
+  background:linear-gradient(90deg,transparent,var(--amber));
+  clip-path:polygon(0 46%,calc(100% - 12px) 42%,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,calc(100% - 12px) 58%,0 54%);
+}
+.realm h2::after{transform:scaleX(-1)}
+.realm p{color:#e3dfd2;text-wrap:pretty}
+.realm .realm-intro{max-width:45em;margin-top:7px;text-wrap:balance}
+.realm .realm-actions{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+  gap:10px;margin-top:var(--space);
+}
+.realm button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:9px 18px;
+  border:1px solid #ad844f;border-radius:4px;color:#ffe0a8;
+  background:linear-gradient(#243138,#111a20);
+  box-shadow:inset 0 0 0 2px #0d1720,inset 0 0 0 3px #d2a56926,0 3px 6px #080c13aa;
+  font:600 clamp(14px,1vw,16px)/1.15 "Segoe UI",sans-serif;
+}
+.realm button.realm-gold{
+  color:#311f12;border-color:#ffda90;background:linear-gradient(#ffdc8e,#e5a348);
+  box-shadow:inset 0 0 0 2px #9e5e27,inset 0 0 0 3px #ffe4a4,0 3px 6px #080c13aa;
+}
+.realm button:hover{border-color:#ffe7a6;filter:brightness(1.19)}
+.realm button:focus-visible{outline:3px solid #ffea9b;outline-offset:3px}
+.realm button:active{transform:translateY(1px)}
+.realm button i,.realm button svg{width:18px;height:18px}
+
+/* The clearing and the pennants of known rulers. */
+.realm .realm-silence{margin-top:var(--space)}
+.realm .realm-silence p{margin:8px auto 0;max-width:32em;text-wrap:balance}
+.realm .realm-compass{
+  display:grid;place-items:center;position:relative;color:#edc17b;
+  width:min(82vw,50vh,530px);aspect-ratio:32/15;margin:0 auto 10px;
+  background:radial-gradient(circle closest-side,#eda4516e,#f7943417 82%,transparent);
+}
+.realm .realm-compass svg,.realm .realm-heart svg{
+  position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 2px #271924);
+}
+.realm .realm-compass canvas{width:36%;filter:drop-shadow(0 6px 0 #11142172)}
+.realm .realm-courts{
+  display:flex;align-items:stretch;justify-content:center;width:100%;
+  gap:clamp(16px,2.35vw,36px);margin-top:var(--space);
+}
+.realm .realm-court{
+  --cloth:#61432b;--silk:#ffd08a;
+  flex:0 1 304px;display:flex;align-items:center;flex-direction:column;position:relative;
+  padding:var(--space) 18px 31px;isolation:isolate;border-top:4px ridge var(--brass);
+  filter:drop-shadow(0 6px 4px #080c1399);
+}
+.realm .realm-court[data-temper="friendly"]{--cloth:#175250;--silk:#9be5bd}
+.realm .realm-court[data-temper="hostile"]{--cloth:#6c2934;--silk:#ffafa1}
+.realm .realm-court::before,.realm .realm-court::after{
+  content:"";position:absolute;inset:0 5px;z-index:-2;background:var(--brass);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),50% 100%,0 calc(100% - 18px));
+}
+.realm .realm-court::after{
+  inset:0 6px 2px;z-index:-1;
+  background:linear-gradient(90deg,#060c1866,transparent 5% 95%,#060c1866),
+    linear-gradient(var(--cloth),#111b22 57%,#101920 84%,var(--cloth));
+}
+.realm .realm-seal{
+  flex:none;position:relative;width:clamp(72px,min(7.6vw,10.5vh),110px);aspect-ratio:1;
+  border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#55402e,#1f2225 65%,#100e19);
+  box-shadow:inset 0 0 0 4px #121a21,inset 0 0 0 5px #ce9e5459,0 4px 9px #080f1999;
+}
+.realm .realm-seal::before,.realm .realm-seal::after{
+  content:"";position:absolute;top:calc(50% - 4px);width:7px;height:7px;
+  background:var(--brass);border:1px solid #382922;transform:rotate(45deg);
+}
+.realm .realm-seal::before{left:-5px}
+.realm .realm-seal::after{right:-5px}
+.realm .realm-seal canvas{width:88%;filter:drop-shadow(0 3px 1px #080d18)}
+.realm .realm-seal [data-art]{width:67%}
+.realm small{
+  display:block;font:700 clamp(10px,.79vw,12px)/1.4 "Segoe UI",sans-serif;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--silk,#c4bbae);
+}
+.realm .realm-court small{margin:10px 0 4px}
+.realm .realm-court b{
+  margin:7px 0 5px;color:var(--amber);font-weight:600;text-transform:capitalize;
+}
+.realm .realm-allied b{color:#abefc4}
+.realm .realm-court p{margin:auto 0 14px;max-width:19em;text-wrap:balance;font-size:.96em}
+.realm .realm-court button{flex-direction:row-reverse;padding-inline:11px;width:min(100%,208px)}
+
+/* A living genealogy: the two rows of seals grow out from the same egg. */
+.realm .realm-cycle{width:min(100%,448px);margin-top:var(--space)}
+.realm .realm-cycle>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.realm .realm-cycle b{color:var(--amber);font-weight:600}
+.realm .realm-cycle span{font-variant-numeric:tabular-nums}
+.realm progress{
+  display:block;width:100%;height:9px;margin-top:7px;appearance:none;
+  border:1px solid #a77f52;border-radius:1px;background:#0d141d;color:#ffca74;
+}
+.realm progress::-webkit-progress-bar{background:#0d141d}
+.realm progress::-webkit-progress-value{background:linear-gradient(90deg,#ad5a29,#ffdd8d)}
+.realm progress::-moz-progress-bar{background:linear-gradient(90deg,#ad5a29,#ffdd8d)}
+.realm .realm-tree{
+  display:grid;grid-template-columns:1fr 19% 1fr;grid-template-rows:repeat(3,1fr);
+  width:100%;margin-top:calc(.6 * var(--space));
+}
+.realm .realm-heart{grid-area:1/2/4/3;position:relative;display:grid;place-items:center;color:#b38a54}
+.realm .realm-amber{
+  width:62%;aspect-ratio:4/5;position:relative;display:grid;place-items:center;
+  border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 45% 35%,#ef9f46,#81381f 55%,#341e20 80%);
+  border:2px solid #ffcf75;outline:1px solid #e69e52;outline-offset:5px;
+  box-shadow:0 0 45px #ff9e3480,inset 4px 6px 5px #ffeaa970,inset 0 -5px 18px #e56b22;
+}
+.realm .realm-amber canvas{width:84%;filter:drop-shadow(0 5px 2px #582313)}
+.realm .realm-tree article{
+  position:relative;display:flex;gap:clamp(14px,1.6vw,26px);align-items:center;text-align:left;
+  padding:clamp(7px,1.2vh,13px) 0;background:linear-gradient(90deg,#10171fb3,transparent);
+}
+.realm .realm-tree article:nth-of-type(odd){
+  flex-direction:row-reverse;text-align:right;background:linear-gradient(-90deg,#10171fb3,transparent);
+}
+.realm .realm-tree h3{margin:3px 0 4px;font-size:clamp(20px,1.7vw,27px)}
+.realm .realm-tree p{font-size:.95em}
+.realm .realm-tree .realm-seal{filter:saturate(.65);background:radial-gradient(#334044,#121820)}
+.realm .realm-inherited small,.realm .realm-inherited h3{color:var(--amber)}
+.realm .realm-inherited .realm-seal{
+  --brass:#ffdd8f;filter:none;background:radial-gradient(#98512a,#312120);
+  box-shadow:inset 0 0 0 4px #51271c,inset 0 0 0 5px #ffcf75,0 0 20px #ffaf3559;
+}
+
+@media(max-height:800px){
+  .realm{--space:14px}
+  .realm .realm-scroll{padding-block:8px}
+  .realm h2{font-size:38px}
+  .realm .realm-tree article{padding-block:6px}
+  .realm .realm-seal{width:72px}
+  .realm .realm-court{padding-top:12px}
+}
+@media(max-width:890px){
+  .realm .realm-courts{gap:6px}
+  .realm .realm-court{padding-inline:13px}
+  .realm .realm-tree{grid-template-columns:1fr 14% 1fr}
+  .realm .realm-seal{width:64px}
+  .realm .realm-tree p{font-size:13px}
+}
+@media(max-width:720px){
+  .realm{--space:16px}
+  .realm .realm-content{max-width:460px}
+  .realm h2{font-size:34px}
+  .realm .realm-actions{gap:9px}
+  .realm button{padding:9px 13px}
+  .realm .realm-courts{flex-direction:column;gap:14px}
+  .realm .realm-court{
+    flex:none;display:grid;grid-template-columns:76px 1fr;column-gap:12px;
+    text-align:left;padding:14px 22px 26px;
+  }
+  .realm .realm-court .realm-seal{grid-row:1/4;justify-self:center}
+  .realm .realm-court small,.realm .realm-court b{margin:2px 0}
+  .realm .realm-court p,.realm .realm-court button{
+    grid-column:1/-1;width:100%;max-width:none;text-align:center;
+  }
+  .realm .realm-court p{margin:10px 0}
+  .realm .realm-tree{display:flex;flex-direction:column;gap:10px;position:relative}
+  .realm .realm-heart{width:100%;height:68px;margin:7px 0}
+  .realm .realm-heart svg{display:none}
+  .realm .realm-amber{width:50px}
+  .realm .realm-tree::before{
+    content:"";position:absolute;inset:41px 50% 45px 31px;
+    border-top:1px solid #bd955c;border-left:1px solid #bd955c;border-radius:24px 0 0;
+  }
+  .realm .realm-tree article,.realm .realm-tree article:nth-of-type(odd){
+    text-align:left;flex-direction:row;gap:18px;background:linear-gradient(90deg,transparent 32px,#0e151edd 84px,#0e151e66);
+  }
+  .realm .realm-cycle{font-size:13px}
+  .realm .realm-cycle>div{flex-wrap:wrap;gap:3px}
+}

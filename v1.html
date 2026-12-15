@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15141b">
+  <title>Broodfall — First Frost (V1)</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="colony.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><canvas data-art="crest" aria-hidden="true"></canvas>Broodfall</div>
+      <nav aria-label="Colony views">
+        <button data-view="nest" class="selected"><i data-icon="nest"></i>Nest</button>
+        <button data-view="territory"><i data-icon="map"></i>Territory</button>
+        <button data-view="diplomacy"><i data-icon="flag"></i>Diplomacy</button>
+        <button data-view="mutations"><i data-icon="dna"></i>Mutations</button>
+      </nav>
+      <div class="tools">
+        <button data-action="guide" aria-label="Field guide" title="Field guide"><i data-icon="book"></i></button>
+        <button data-action="sound" aria-label="Toggle sound"></button>
+        <button data-action="settings" title="Settings" aria-label="Settings"><i data-icon="gear"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="stats panel" aria-label="Colony resources and time">
+      <button class="stat" data-info="meat">
+        <canvas data-art="meat"></canvas>
+        <span>Meat<span class="values"><strong id="meat"></strong><span id="meatMax"></span><small id="meatRate"></small></span></span>
+      </button>
+      <button class="stat" data-info="larvae">
+        <canvas data-art="larva"></canvas>
+        <span>Larvae<span class="values"><strong id="larvae"></strong><span id="larvaeMax"></span><small id="larvaeRate"></small></span></span>
+      </button>
+      <button class="stat" data-info="population">
+        <canvas data-art="population"></canvas>
+        <span>Population<span class="values"><strong id="pop"></strong><span id="popMax"></span></span></span>
+      </button>
+      <button class="stat" data-view="territory">
+        <canvas data-art="land"></canvas>
+        <span>Territory<span class="values"><strong id="land"></strong><span>/ 7</span></span></span>
+      </button>
+      <div class="time">
+        <div class="day"><canvas data-art="sun"></canvas><span><b id="day"></b><span class="meter"><span id="dayProgress"></span></span></span></div>
+        <div id="speeds" class="group">
+          <button data-speed="0" title="Pause / resume (Space)" aria-label="Pause or resume"><i data-icon="pause"></i></button>
+          <button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+        </div>
+      </div>
+    </section>
+    <div class="board">
+      <section id="world" class="panel">
+        <div id="nest">
+          <canvas id="habitat" width="480" height="270" aria-label="Forest floor above three connected ant chambers"></canvas>
+          <button class="health glass" data-info="queen">
+            <canvas data-art="crown"></canvas><span>Queen health<span class="meter"><span id="hpBar"></span></span></span><b id="hp"></b>
+          </button>
+          <button class="expand glass" data-action="expand" aria-label="Toggle expanded nest" title="Toggle expanded nest"><i data-icon="expand"></i></button>
+          <button class="tag glass nursery" data-info="larvae">Nursery</button>
+          <button class="tag glass queen" data-info="queen">Queen’s chamber</button>
+          <button class="tag glass pantry" data-info="meat">Meat storage</button>
+        </div>
+        <div id="other" hidden></div>
+      </section>
+      <section class="panel" id="hatchery">
+        <div class="title">
+          <h2><i data-icon="egg"></i>Hatchery</h2>
+          <div class="group" aria-label="Hatch quantity">
+            <button data-batch="1" class="active">×1</button><button data-batch="5">×5</button><button data-batch="max">Max</button>
+          </div>
+        </div>
+        <div id="units"></div>
+      </section>
+      <section class="panel" id="log">
+        <div class="title">
+          <h2><i data-icon="scroll"></i>Colony log</h2>
+          <button class="link" data-action="history">View all <i data-icon="right"></i></button>
+        </div>
+        <div id="entries" aria-live="polite"></div>
+      </section>
+      <button class="panel" id="winter" data-action="winter">
+        <canvas id="frost" width="270" height="96"></canvas>
+        <span class="objective"><span><i data-icon="snow"></i>First frost</span><strong id="countdown"></strong><span id="goal"></span></span>
+        <i data-icon="right"></i>
+      </button>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="heading"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

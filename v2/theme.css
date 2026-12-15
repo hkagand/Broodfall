@@ -1,0 +1,140 @@
+/* Wild Seasons shares the First Frost frame and art direction. */
+.stats{grid-template-columns:1.3fr 1.22fr .9fr .9fr auto}
+.stat,.time{padding:0 clamp(12px,1.3vw,23px)}
+.stat{gap:clamp(8px,.8vw,14px)}
+.stat canvas{width:clamp(30px,3vw,49px)}
+.values{font-size:14px}
+.values small{font-size:12px}
+.time{gap:14px}
+#speeds button{min-width:31px}
+.board{grid-template-columns:minmax(0,1.85fr) minmax(400px,1fr);grid-template-rows:minmax(429px,1fr) clamp(148px,18.6vh,198px);min-height:calc(577px + var(--gap))}
+#hatchery{padding:0 clamp(14px,1.3vw,23px)}
+#hatchery .title{height:13%;min-height:54px;border:0}
+#tabs,.foot,#pages,.species,.speciesName,.fieldActions,.readouts,.readouts button,#season,.order,.apply,.trailbar{display:flex;align-items:center}
+#tabs{gap:6px;border-bottom:1px solid var(--rim)}
+#tabs button{font-size:14px;font-weight:600;color:var(--sub);flex:1;height:38px;border-bottom:2px solid transparent}
+#tabs button:hover,.species:hover .speciesName,#pages button:hover:not(:disabled){color:var(--cream)}
+#tabs .active{border-color:var(--gold);color:var(--gold);background:linear-gradient(transparent,#ffbd4a0e)}
+#tabs [data-action]{flex:none;padding:0 9px;color:#b3d5cf}
+#tabs i{margin-right:5px}
+#tabs .enabled{color:var(--green);background:#80e6b111}
+#units{min-height:0}
+.unit{gap:7px;min-width:0}
+.species{gap:clamp(8px,1vw,18px);text-align:left;flex:1;align-self:stretch;min-width:0}
+.species>canvas{width:clamp(48px,4.4vw,72px);filter:drop-shadow(0 3px 1px #130e17);flex:none}
+.speciesName{gap:8px;font-size:clamp(15px,1.16vw,20px);font-weight:650;line-height:1.15}
+.speciesName b{padding:2px 7px;font-size:13px;border-radius:5px;background:#393440;color:#fae7cc}
+.job{display:block;font-size:clamp(12px,.94vw,15px);color:var(--sub);margin:3px 0;line-height:1.23}
+.cost{gap:4px;line-height:1.1;font-size:12px;white-space:nowrap}
+.cost canvas{width:17px}
+.cost canvas[data-caste]{width:22px;margin-left:5px}
+.unit .primary{padding:9px 10px;min-width:74px;white-space:nowrap}
+.unit .blocked{color:#b5aeb8;background:#37333c;border-color:#49444c;box-shadow:none}
+.foot{height:39px;justify-content:space-between;border-top:1px solid var(--rim)}
+.foot .link{font-weight:600}
+#pages{gap:10px;font-size:13px;color:var(--sub)}
+#pages button{width:30px;height:28px;border-radius:5px;background:#34303a;color:var(--gold)}
+#pages button:disabled{opacity:.42}
+.fieldActions{grid-row:3/5;justify-content:center;flex-direction:column;gap:10px;border-top:1px solid var(--rim)}
+#pulse{display:flex;flex-direction:column}
+#season{position:relative;isolation:isolate;justify-content:space-between;text-align:left;flex:1;min-height:0;padding:0 20px;overflow:hidden}
+#sky,#season:before{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+#season:before{content:'';background:linear-gradient(90deg,#172022fa 0%,#192427e8 28%,#1a232850 80%);z-index:-1}
+#season.alert:before{background:linear-gradient(90deg,#451d25,#391620d9,#4a211d50)}
+#season.alert b{color:#ffb293}
+#season:hover:before{opacity:.88}
+#season b{font:600 clamp(21px,1.65vw,27px)/1.25 Georgia,serif;display:block}
+#weather{display:block;font-size:14px;color:#d2e5c6;margin-top:4px;text-shadow:0 1px 2px #111}
+.readouts{height:36%;border-top:1px solid var(--rim)}
+.readouts button{justify-content:center;gap:7px;flex:1;color:var(--sub);font-size:14px;white-space:nowrap;height:100%}
+.readouts button:hover{background:#ffffff06}
+.readouts button+button{border-left:1px solid var(--rim)}
+.readouts b:not(.bad){color:var(--cream)}
+.readouts i{color:#8dd59c}
+.readouts .shield{color:#8cbff3}
+[data-season=Summer] :is(#sky,#habitat){filter:saturate(1.14) brightness(1.04)}
+[data-season=Autumn] :is(#sky,#habitat){filter:sepia(.42) saturate(1.4)}
+[data-season=Winter] #habitat{filter:saturate(.55) hue-rotate(15deg)}
+#other div.map{height:calc(100% - 54px)}
+.trailbar{height:54px;padding:0 16px;gap:15px;background:var(--panel);justify-content:space-between}
+.trailbar .primary{padding:7px 20px}
+#trips{color:var(--gold);font-size:14px}
+.empty{margin:20px 0}
+.view .choice,.view .line{padding:11px 13px}
+dialog{max-width:96vw;scrollbar-color:#64515a #211e26}
+dialog .primary{margin:5px 0}
+dialog .choice+ p,dialog details p{margin-top:15px}
+dialog a{color:var(--gold)}
+dialog summary{padding:13px 0;border-bottom:1px solid var(--rim);cursor:pointer}
+.order{gap:12px;padding:9px 0;border-top:1px solid #443c47;font-weight:600}
+.order canvas{width:44px}
+.order small{display:block;color:var(--sub);font-weight:400}
+.order input,.order select{margin-left:auto;padding:7px;background:#16151c;color:var(--cream);font:inherit;border-radius:6px;border:1px solid #5d5260}
+.order input{width:76px}
+.order input:focus,.order select:focus{outline:1px solid var(--gold)}
+#allocations{max-height:43vh;overflow-y:auto;padding-right:9px}
+#allocations h3{margin:12px 0;color:var(--gold)}
+.apply{gap:20px;justify-content:space-between;border-top:1px solid var(--rim);padding-top:10px}
+#estimate{margin-top:10px}
+#estimate.bad{color:#ffaf9c}
+#notice{max-width:min(95vw,620px);width:max-content}
+@media(min-width:1051px) and (max-width:1190px){
+  .stats .stat{padding:0 9px}.time{gap:8px}.values{gap:3px;font-size:13px}.values small{margin-left:0}
+  .stat canvas{width:29px}
+}
+@media(min-width:1051px) and (max-height:805px){
+  :root{--gap:12px}
+  main.wrap{--statH:74px}
+  .top{height:62px}
+  .board{height:calc(100dvh - 173px)}
+}
+@media(max-width:1050px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat canvas{width:35px}
+  .time{gap:24px}
+  .board{grid-template-columns:minmax(0,1fr) 366px}
+  .tag{font-size:11px}
+  .species>canvas{width:45px}
+  .unit .primary{min-width:64px;padding:9px}
+  .node span{font-size:11px}
+}
+@media(max-width:899px){
+  .board{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+  #pulse{grid-column:2;grid-row:2;min-height:166px}
+  #hatchery{min-height:434px}
+  .unit{min-height:73px}
+  .cost{margin-top:3px}
+  .readouts button{font-size:13px;gap:5px}
+}
+@media(max-width:720px){
+  .stats{grid-template-columns:1fr 1fr}.stat{padding:0 8px;gap:6px}
+  .stat canvas{width:26px}.values{font-size:12px}.values small{font-size:10px}
+  .time{gap:5px;padding:0 9px}
+  .day .meter{width:54px}
+  #speeds button{min-width:28px;padding:0 4px}
+  #pulse{order:2;min-height:128px}
+  #season{min-height:82px;padding:0 13px}
+  #weather{font-size:12px}
+  .readouts{height:46px}
+  #hatchery{order:3;padding:0 11px}
+  #hatchery .title{min-height:53px}
+  #tabs button{font-size:13px;height:37px}
+  .tag{font-size:10px}
+  .job{font-size:11px}.cost{font-size:11px}
+  .unit .primary{padding:8px 6px;font-size:12px}
+  .speciesName{font-size:14px}.species>canvas{width:43px}
+  #world:has(.map){aspect-ratio:1.07}
+  #world:has(.view){height:365px}
+  .node span{font-size:10px}
+  #trips{font-size:12px}
+  #log{padding-bottom:15px}
+}
+@media(max-width:385px){
+  .stat{gap:4px;padding:0 5px}.stat canvas{width:21px}
+  .values strong{font-size:16px}.values{font-size:11px}
+  .unit .primary{min-width:52px}.species>canvas{width:36px}
+  .species{gap:5px}.speciesName{font-size:13px}
+  .cost{gap:2px}.cost canvas:nth-of-type(2){margin-left:2px}
+  .day canvas{width:23px}.day{gap:4px}
+  .readouts button{font-size:12px}
+}
